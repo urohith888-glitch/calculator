@@ -1,0 +1,118 @@
+<html>
+<head>
+<style>
+    body{
+        display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      background-color: black;
+    }
+.calculator {
+    background-color: rgb(32, 33, 34);
+    width: 255px;
+    height: 360px;
+    box-shadow: 5px 5px 10px lightgreen;
+    border-radius: 20px;
+}
+button {
+    width: 50px;
+    height: 50px;
+    margin: 4.5px;
+    background-color: lightgray;
+    border-radius:10px;
+    color: black;
+    box-shadow: 1px 1px 10px lightgreen;
+    font-size:20px;
+}
+#a {
+    width: 250px;
+    height: 50px;
+    margin: 3px;
+    border-radius:10px;
+    box-shadow: 1px 1px 10px lightgreen;
+    font-size:20px;
+}
+.buttons {
+    background-color: rgb(32, 33, 34);
+    width: 250px;
+    margin: 3px;
+    border:1px black;
+}
+.op{
+    background-color:yellow;
+
+}
+.re{
+    background-color:green;
+    width:110px;
+}
+.c{
+    background-color:red;
+    width:110px;
+}
+</style>
+</head>
+<body>
+    <div class="calculator">
+<input id="a" type="text">
+    <div class="buttons">
+      <button onclick="appendValue('7')">7</button>
+      <button onclick="appendValue('8')">8</button>
+      <button onclick="appendValue('9')">9</button>
+      <button class="op" onclick="appendValue('/')">÷</button><br>
+      
+      <button onclick="appendValue('4')">4</button>
+      <button onclick="appendValue('5')">5</button>
+      <button onclick="appendValue('6')">6</button>
+      <button class="op" onclick="appendValue('*')">×</button><br>
+
+      <button onclick="appendValue('1')">1</button>
+      <button onclick="appendValue('2')">2</button>
+      <button onclick="appendValue('3')">3</button>
+<button class="op" onclick="appendValue('-')">−</button><br>
+
+      <button onclick="appendValue('0')">0</button>
+<button onclick="appendValue('.')">.</button>
+      <button class="del" onclick="deleteLast()">DEL</button>
+      <button class="op" onclick="appendValue('+')">+</button><br>
+      
+      <button class="c" onclick="clearDisplay()">C</button>
+      <button class="re" onclick="calculate()">=</button>
+    </div>
+    </div>  
+<script>
+let s=document.getElementById("a");
+function appendValue(value) {
+    s.value+=value;
+}
+function deleteLast() {
+    s.value=s.value.slice(0,-1);
+}
+function clearDisplay() {
+    s.value="";
+}
+function calculate() {
+    if (s.value === "") {
+        s.value="Error";
+    }
+    else
+    {
+        try {
+        let result = eval(s.value);
+        if (!Number.isFinite(result)) {
+            s.value = "Cannot divide by 0";
+        } else {
+            s.value = result;
+        }
+    
+        } 
+        catch {
+        s.value = "Error";
+        }
+    }
+}
+</script>
+</body>
+</html>
